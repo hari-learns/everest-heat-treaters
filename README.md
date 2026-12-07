@@ -63,8 +63,8 @@ tile the full 150–1300 °C range with no gap or overlap.
 and `verify.py` fails the build if any creep in.
 
 ```bash
-python3 build.py      # regenerate all 16 pages
-python3 verify.py     # links, contrast, alt text, noindex, temperature data
+python3 build.py      # regenerate all 36 pages, sitemap.xml, robots.txt, llms.txt
+python3 verify.py     # links, contrast, alt text, noindex, canonicals, JSON-LD, no temperatures on SEO pages
 ```
 
 | Flag in `content.py` | Concept | Live |
@@ -97,6 +97,15 @@ so a failed download never wrecks the page.
 
 ---
 
+## Search pages
+
+Added 2026-12-07 from real search volumes (DataForSEO, India). Each page answers
+one search: `/heat-treatment-chennai`, `/<process>` (8), `/<grade>-hardness` (12),
+`/hardness-conversion-chart`, four `x-vs-y` guides, hub at `/heat-treatment-guides`.
+Every page has a canonical, LocalBusiness + Breadcrumb + Article/FAQ JSON-LD and
+a sitemap entry with lastmod. Client rule: **no process temperatures** on these
+pages; `verify.py` enforces it. Open items in [SEO-TODO.md](SEO-TODO.md).
+
 ## Local preview
 
 ```bash
@@ -116,5 +125,7 @@ Push and it is live.
 | `build.py` | Page generator — layout only |
 | `styles.css` | Dark palette, layout, the temperature bar |
 | `script.js` | Temperature engine, materials filter, nav, reveals |
+| `content_seo.py` | Copy for the search pages: Chennai, 8 process pages, 12 grade hardness pages, converter, 4 comparisons, guides hub |
+| `build_seo.py` | Layout for those pages, plus sitemap.xml, robots.txt, llms.txt |
 | `verify.py` | Pre-flight checks — run before sending the link |
 | `fetch_media.py` / `assets.py` / `media.py` | Image and font pipeline |

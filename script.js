@@ -642,3 +642,51 @@
     });
   }
 })();
+
+/* Hardness converter on /hardness-conversion-chart. Linear between the rows
+   of the ASTM E140 table the page carries in data-conv; nothing outside it. */
+(function () {
+  var form = document.querySelector("[data-conv]");
+  if (!form) return;
+  var rows = JSON.parse(form.getAttribute("data-conv")); // [hrc, hv, hb|null]
+  var col = { hrc: 0, hv: 1, hb: 2 };
+  var val = form.querySelector("[data-conv-val]");
+  var scale = form.querySelector("[data-conv-scale]");
+  var msg = form.querySelector("[data-conv-msg]");
+  var outs = {};
+  form.querySelectorAll("[data-conv-out]").forEach(function (el) {
+    outs[el.getAttribute("data-conv-out")] = el;
+  });
+
+  function interp(from, x) {
+    // rows run from hard to soft, so every column is descending
+    var c = col[from];
+    for (var i = 0; i < rows.length - 1; i++) {
+      var a = rows[i], b = rows[i + 1];
+      if (a[c] == null || b[c] == null) continue;
+      if (x <= a[c] && x >= b[c]) {
+        var f = a[c] === b[c] ? 0 : (x - b[c]) / (a[c] - b[c]);
+        return [0, 1, 2].map(function (k) {
+          return a[k] == null || b[k] == null ? null : b[k] + (a[k] - b[k]) * f;
+        });
+      }
+    }
+    return null;
+  }
+
+  function show() {
+    var x = parseFloat(val.value);
+    var from = scale.value;
+    var r = isNaN(x) ? null : interp(from, x);
+    msg.hidden = !!r || isNaN(x);
+    if (!r) msg.textContent = form.getAttribute("data-oor");
+    Object.keys(outs).forEach(function (k) {
+      var v = r ? r[col[k]] : null;
+      outs[k].textContent = v == null ? "—" : (k === "hrc" ? v.toFixed(1) : Math.round(v));
+      outs[k].parentNode.classList.toggle("is-in", k === from);
+    });
+  }
+  val.addEventListener("input", show);
+  scale.addEventListener("change", show);
+  show();
+})();

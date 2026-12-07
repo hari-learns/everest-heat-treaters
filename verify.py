@@ -236,6 +236,47 @@ def check_media():
         fail(f"oversized images (>450 KB): {big} — re-run assets.py")
 
 
+def check_seo():
+    """Every indexable page has a canonical and valid structured data, the
+    sitemap lists exactly those pages, and no page shows a temperature (the
+    client asked for none, Sep 2026)."""
+    import json as _json
+    from xml.etree import ElementTree as ET
+    pages = sorted(f for f in os.listdir(ROOT) if f.endswith(".html") and f != "404.html")
+    for name in pages:
+        doc = open(os.path.join(ROOT, name), encoding="utf-8").read()
+        if '<link rel="canonical"' not in doc:
+            fail(f"{name}: no canonical")
+        for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S):
+            try:
+                _json.loads(blob)
+            except ValueError as e:
+                fail(f"{name}: JSON-LD does not parse ({e})")
+        body = re.sub(r"<script.*?</script>|<head>.*?</head>", "", doc, flags=re.S)
+        if re.search(r"\d\s*(&deg;|°)\s*[CF]", body) and name not in TEMP_OK:
+            fail(f"{name}: shows a temperature")
+    if C.NOINDEX:
+        return
+    try:
+        locs = [e.text for e in ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot().iter()
+                if e.tag.endswith("loc")]
+    except (OSError, ET.ParseError) as e:
+        fail(f"sitemap.xml unreadable: {e}")
+        return
+    want = {("" if p == "index.html" else p[:-5]) for p in pages}
+    got = {l.split(".com/", 1)[1] for l in locs}
+    if want != got:
+        fail(f"sitemap mismatch: missing {sorted(want - got)}, extra {sorted(got - want)}")
+    if "Sitemap:" not in open(os.path.join(ROOT, "robots.txt")).read():
+        fail("robots.txt does not point at the sitemap")
+    print(f"  canonical + JSON-LD on {len(pages)} pages, sitemap lists {len(locs)}")
+
+
+# Pages built before the no-temperatures request that still carry the
+# client's own figures (quality: furnace calibration range, about: safety).
+TEMP_OK = {"quality.html", "about.html", "index.html"}
+
+
 if __name__ == "__main__":
     print("verifying build\n")
     check_pages()
@@ -244,6 +285,7 @@ if __name__ == "__main__":
     check_temperature_data()
     check_heat_text_contrast()
     check_media()
+    check_seo()
     print()
     if problems:
         print(f"{len(problems)} PROBLEM(S):")

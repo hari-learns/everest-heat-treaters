@@ -12,9 +12,11 @@ import html
 import json
 import os
 import re
+import sys
 from urllib.parse import quote
 
 import content as C
+import content_seo as S
 import mark_paths as MARK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -215,8 +217,9 @@ def footer():
     links = "".join(f'<li><a href="{h}">{l}</a></li>'
                     for h, l in C.NAV + [C.CONTACT_PAGE])
     procs = "".join(
-        f'<li><a href="processes.html#{p["slug"]}">{p["name"]}</a></li>'
-        for p in C.PROCESSES[:6])
+        f'<li><a href="{S.PROCESS_PAGES[p["slug"]]["page"]}.html">{p["name"]}</a></li>'
+        for p in C.PROCESSES)
+    guides = "".join(f'<li><a href="{h}.html">{l}</a></li>' for h, l in S.FOOTER_GUIDES)
     addr = "<br>".join(C.ADDRESS_LINES)
     note = (f'<p class="foot__note">{C.FOOTER_NOTE}</p>'
             if C.SHOW_CONCEPT_NOTE else "")
@@ -249,6 +252,8 @@ def footer():
     <div class="foot__col">
       <h2 class="foot__h">Site</h2>
       <ul>{links}</ul>
+      <h2 class="foot__h foot__h--gap">Guides</h2>
+      <ul>{guides}</ul>
     </div>
   </div>
   <div class="wrap foot__base">
@@ -272,9 +277,41 @@ def clean_urls(doc):
     return re.sub(r'href="([a-z0-9-]+)\.html(?=[#"?])', r'href="\1', doc)
 
 
-def page(path, title, description, body, current="", noindex=False):
+SITEMAP = []   # (path, lastmod) for every indexable page, in build order
+
+
+def url_of(path):
+    """The canonical address: clean URLs, the home page at the root."""
+    return S.SITE_URL + "/" + ("" if path == "index.html" else path[:-5])
+
+
+def business():
+    """The company as schema.org LocalBusiness, from content.py."""
+    return {
+        "@type": "LocalBusiness", "@id": S.SITE_URL + "/#business",
+        "name": html.unescape(C.NAME), "url": S.SITE_URL + "/",
+        "logo": S.SITE_URL + "/favicon.png", "image": S.SITE_URL + "/favicon.png",
+        "description": html.unescape(C.DESCRIPTION),
+        "telephone": C.PHONE_LINK, "email": C.EMAIL,
+        "foundingDate": S.FOUNDED, "openingHours": S.OPENING_HOURS,
+        "hasMap": S.MAPS_URL, "areaServed": S.CITY,
+        "address": {"@type": "PostalAddress", "streetAddress": S.STREET,
+                    "addressLocality": S.CITY, "postalCode": S.POSTCODE,
+                    "addressRegion": S.REGION, "addressCountry": "IN"},
+        "knowsAbout": [html.unescape(p["name"]) for p in C.PROCESSES],
+    }
+
+
+def page(path, title, description, body, current="", noindex=False, schema=None,
+         lastmod=None):
     # a 404 is never worth indexing, even on a live build
     robots = "noindex, nofollow" if (C.NOINDEX or noindex) else "index, follow"
+    canon = url_of(path)
+    graph = [business()] + (schema or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                    ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    if not (C.NOINDEX or noindex):
+        SITEMAP.append((path, lastmod or S.LASTMOD))
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -283,6 +320,9 @@ def page(path, title, description, body, current="", noindex=False):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="{robots}">
+<link rel="canonical" href="{canon}">
+<meta property="og:url" content="{canon}">
+<meta property="og:site_name" content="{esc(html.unescape(C.NAME))}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -291,6 +331,7 @@ def page(path, title, description, body, current="", noindex=False):
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v={CSS_V}">
+<script type="application/ld+json">{ld}</script>
 </head>
 <body>
 {header(current)}
@@ -387,6 +428,7 @@ def process_section(p, i=0):
     </div>
     <ul class="ticks">{pts}</ul>
     <div class="chips">{suits}</div>
+    <p class="proc__more"><a class="link" href="{S.PROCESS_PAGES[p["slug"]]["page"]}.html">{S.MORE_ABOUT} {p["name"].lower().replace("&amp;", "and")}</a></p>
   </div>
 </article>'''
 
@@ -601,6 +643,10 @@ def build_materials():
       No grade matches that. Send it to us anyway &mdash;
       <a href="contact.html#enquire">we will specify it</a>.
     </p>
+    <div class="gradelinks" data-reveal>
+      <h2 class="h4">{S.GRADE_LINKS_TITLE}</h2>
+      <div class="chips">{"".join(f'<a class="chip chip--link" href="{g["page"]}.html">{g["name"]}</a>' for g in S.GRADES)}<a class="chip chip--link" href="{S.CONVERTER["page"]}.html">{S.CONVERTER_SHORT}</a></div>
+    </div>
   </div>
 </section>
 {cta()}'''
@@ -887,6 +933,9 @@ def main():
     made = [build_home(), build_processes()]
     made += [build_materials(), build_quality(), build_industries(),
              build_about(), build_gallery(), build_contact(), build_404()]
+    import build_seo
+    made += build_seo.build_all(sys.modules[__name__])
+    build_seo.write_index_files(sys.modules[__name__])
 
     missing = sorted({s for s in _dims if _dims[s] is None})
     print(f"built {len(made)} pages")
