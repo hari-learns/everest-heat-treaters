@@ -78,7 +78,12 @@ CHENNAI = dict(
          ["Carbon, alloy and tool steels, stainless steels and special alloys: "
           "shafts, gears, pins, bushes, valve bodies and trim, forgings, "
           "castings and welded fabrications. Batches run from a single "
-          "prototype to steady production, in charges of 800 to 1,000 kg."]),
+          "prototype to steady production.",
+          "About 200 tonnes a month goes through the furnaces, in charges of "
+          "800 to 1,000 kg. The bogie hearth takes parts up to 3 metres long, "
+          "and case hardening runs in our own gas carburising pit furnaces. "
+          "Hardness is tested in-house on Rockwell, Brinell and optical "
+          "Brinell machines."]),
     ],
     price_h="What sets the price per kg",
     price_intro="Commercial heat treatment in Chennai is usually charged by "
@@ -94,7 +99,7 @@ CHENNAI = dict(
         ("What you need back", "Straightening, case-depth checks or a "
          "microstructure report add work beyond the standard hardness report."),
     ],
-    steps_h="How sending work to us goes",
+    steps_h="Sending work to us",
     steps=[
         ("Tell us the job", "Grade, weight, size and the hardness or case "
          "depth you need. A drawing helps most."),
@@ -384,8 +389,8 @@ PROCESS_PAGES = {
             ("How we run it",
              ["Take 718: after solution treatment it soaks for ten hours at the "
               "first ageing step, is furnace cooled to the second, held there "
-              "for eight hours, and then air cooled. 17-4 PH is aged to the "
-              "condition your drawing names."]),
+              "for eight hours, and then air cooled. 17-4 PH and the other PH "
+              "stainless steels are aged to the condition your drawing names."]),
         ],
         guides=[],
         faq=[
@@ -1081,6 +1086,8 @@ FOOTER_GUIDES = [
 MORE_ABOUT = "More on"
 GRADE_LINKS_TITLE = "Hardness by grade, in detail"
 CONVERTER_SHORT = "HRC / BHN / HV converter"
+CONVERTER_BLURB = ("A calculator and a full table for converting between Rockwell C, "
+                   "Brinell and Vickers on steel, from 20 to 68 HRC.")
 
 L_HOME = "Home"
 L_GUIDES = "Guides"
@@ -1106,11 +1113,549 @@ L_REPORT = ("Every batch goes back with a hardness report from our in-house "
 L_WHAT_YOU_GET = "What you get back"
 L_SIDE_BY_SIDE = "Side by side"
 L_ASPECT = "&nbsp;"
-L_TABLE = "Conversion table"
+L_TABLE = "The full table, 20 to 68 HRC"
 L_TABLE_COLS = ("Rockwell C (HRC)", "Vickers (HV)", "Brinell (BHN / HB)")
 L_SCALES = (("hrc", "HRC"), ("hb", "BHN / HB"), ("hv", "HV"))
 L_OUT_OF_RANGE = "Outside 20–68 HRC; this table does not cover it."
-L_HOW_WE_TEST = "How we test"
+L_HOW_WE_TEST = "How we report hardness"
 L_PRICE = "Ask for a quote"
 L_SERVICES = "What we run"
 L_UPDATED = "Updated"
+
+
+# ------------------------------------------------- article copy ------------
+# The words that make each page read as a written article rather than a
+# template: an opening in plain sentences, headings written for that page,
+# what we do with it at the works, and a closing paragraph that points on.
+# Keyed by page. Links are written as page.html; build.py strips the .html.
+
+def a(page, text):
+    return f'<a href="{page}.html">{text}</a>'
+
+
+BYLINE = "Everest Heat Treaters, Chennai"
+PUBLISHED = "7 December 2026"
+MIN_READ = "min read"
+
+ARTICLE = {
+    # ---------------------------------------------------------- grades ----
+    "en8-hardness": dict(
+        intro=["Ask for EN8 hardened and tempered and, in normal bar sizes, "
+               "expect 201&ndash;255 BHN. That is BS 970 condition R, and it "
+               "works out at up to about 25 HRC. Small sections can be tempered "
+               "harder, to 25&ndash;35 HRC. The bar as it comes from the mill "
+               "is softer, usually 150&ndash;210 BHN.",
+               "On drawings you will also see it as 080M40. EN8D is 080A42, the "
+               "same steel with a tighter carbon range, and it reaches the same "
+               "figures. The nearest grades abroad are C40/C45 and AISI 1040."],
+        table_h="EN8 hardness, condition by condition",
+        table_intro="Brinell figures are the BS 970 ranges; the Rockwell column "
+                    "is converted and rounded. Below 20 HRC the Rockwell C scale "
+                    "stops meaning much, so the table says so instead of "
+                    "giving a number.",
+        notes_h="Why a thick EN8 bar won&rsquo;t harden through",
+        notes=["EN8 has low hardenability. In a thick bar the quench only "
+               "reaches full hardness in the outer layer, and the core stays "
+               "much softer, whatever the drawing asks for. That is why the "
+               "higher figures in the table are for small sections only.",
+               "If you need high hardness right through a large section, "
+               f"{a('en19-hardness', 'EN19')} or {a('en24-hardness', 'EN24')} "
+               "will do what EN8 can&rsquo;t. If you need a hard wearing surface "
+               "on a tough core, a case-hardening steel is the better answer, "
+               "and EN8 isn&rsquo;t one."],
+        ours_h="Sending EN8 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} EN8, "
+              f"{a('normalising', 'normalise')} it after forging and "
+              f"{a('annealing', 'anneal')} it when a part has to be machined "
+              "soft. Put the hardness you need on the drawing along with the "
+              "section size, and if the two don&rsquo;t agree we will tell you "
+              "before the batch runs. The parts go back with a hardness report "
+              "from our own Rockwell and Brinell testers."],
+        next=f"If EN8 can&rsquo;t reach the hardness you need, read "
+             f"{a('en19-hardness', 'EN19 hardness')} next. "
+             f"{a('c45-hardness', 'C45')} is its closest European cousin, and "
+             f"the {a('hardness-conversion-chart', 'hardness conversion chart')} "
+             "turns any figure here into HRC, BHN or HV.",
+    ),
+    "en19-hardness": dict(
+        intro=["EN19 usually arrives as EN19T, already hardened and tempered at "
+               "the mill to 248&ndash;302 BHN, about 24&ndash;32 HRC. When it is "
+               "hardened and tempered for a particular part, the target is "
+               "usually somewhere between 28 and 40 HRC, set by how strong the "
+               "part needs to be.",
+               "It is a chromium-molybdenum steel: 709M40 in BS 970, 42CrMo4 "
+               "(1.7225) in Europe, and very close to AISI 4140. The chromium "
+               "and molybdenum let it harden deeper than EN8 or C45, which is "
+               "why so many medium-duty shafts, gears and high-tensile bolts "
+               "are made from it."],
+        table_h="EN19 hardness by condition",
+        table_intro="T and V are BS 970 tensile conditions and the Brinell "
+                    "ranges belong to them. The hardened and tempered range is "
+                    "a typical working range, not a limit.",
+        notes_h="EN19 or EN24?",
+        notes=["EN19 holds its hardness well into the section, but a very large "
+               "diameter will still be softer in the middle than at the surface. "
+               "Tell us the section and we will tell you what the core will reach.",
+               f"The usual alternative is {a('en24-hardness', 'EN24')}. It adds "
+               "nickel, so it hardens deeper and stays tougher at the same "
+               "hardness. For heavy sections, or a part that takes shock at high "
+               "strength, EN24 is the safer choice. For most medium-duty work "
+               "EN19 is enough."],
+        ours_h="Sending EN19 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} EN19, oil "
+              "quenched, and temper it to the hardness on your drawing. Forgings "
+              f"can be {a('normalising', 'normalised')} first, and bar that is "
+              f"too hard to machine can be {a('annealing', 'annealed')}. Each "
+              "batch goes back with its hardness report."],
+        next=f"{a('en24-hardness', 'EN24 hardness')} is the next step up, and "
+             f"{a('en8-hardness', 'EN8')} the plainer steel below it. To turn a "
+             "BHN figure from a mill certificate into HRC, use the "
+             f"{a('hardness-conversion-chart', 'hardness conversion chart')}.",
+    ),
+    "en24-hardness": dict(
+        intro=["EN24 is usually bought as EN24T, at 248&ndash;302 BHN, about "
+               "24&ndash;32 HRC. Hardened and tempered for a heavily loaded "
+               "part, it is typically taken to 32&ndash;45 HRC. BS 970 goes up "
+               "to condition Z, 444 BHN and above, roughly 47 HRC.",
+               "It is 817M40 in BS 970, in the 34CrNiMo6 family in Europe, and "
+               "close to AISI 4340. Nickel, chromium and molybdenum together "
+               "let it harden deep into a big section and still stay tough. "
+               "That is why it ends up in axles, heavy shafts, gears and pins "
+               "that must not break."],
+        table_h="EN24 hardness by condition",
+        table_intro="Each lettered condition is a BS 970 tensile range, and the "
+                    "Brinell range goes with it. The Rockwell column is "
+                    "converted and rounded.",
+        notes_h="What makes EN24 different",
+        notes=["EN24 is oil quenched. Its nickel keeps it tough at hardness "
+               "levels where a plain carbon steel would be brittle, so it can "
+               "run harder with less risk of cracking.",
+               "If a part also needs a very hard surface, EN24 is hardened and "
+               "tempered first and surface hardened afterwards. We don&rsquo;t "
+               "run the surface hardening step ourselves, but we can tell you "
+               "the order to do things in."],
+        ours_h="Sending EN24 to us",
+        ours=["EN24 is the steel we use to explain our own "
+              f"{a('hardening-and-tempering', 'hardening and tempering')}: it is "
+              "brought up to its hardening temperature, held until the whole "
+              "section is through, quenched in oil, then tempered to your "
+              "drawing and checked before it leaves. Bar that needs machining "
+              f"first can be {a('annealing', 'annealed')}."],
+        next=f"Compare it with {a('en19-hardness', 'EN19')} if you are choosing "
+             f"between the two, or with {a('en31-hardness', 'EN31')} if the part "
+             "needs wear resistance more than toughness. The "
+             f"{a('hardness-conversion-chart', 'conversion chart')} covers every "
+             "value in the table.",
+    ),
+    "en31-hardness": dict(
+        intro=["Hardened and tempered, EN31 is usually 58&ndash;63 HRC. That "
+               "high hardness is the whole reason it is used. Before machining "
+               "it should be spheroidise annealed, to 207 BHN or less.",
+               "It is the classic bearing steel: 535A99 in BS 970, 100Cr6 "
+               "(1.3505) in Europe and SAE 52100 in America. Rollers, races, "
+               "punches, gauges and wear parts are its usual jobs."],
+        table_h="EN31 hardness by condition",
+        table_intro="The annealed figure is the usual supply maximum. The "
+                    "hardened ranges are working values; the temper decides "
+                    "where in them a part lands.",
+        notes_h="Hard, and with that, brittle",
+        notes=["EN31 should always be annealed before it is machined. As rolled "
+               "it is hard on tools and the finish suffers.",
+               "At 60 HRC and above it has little toughness. Sharp internal "
+               "corners and sudden changes of section are the usual reason a "
+               "hardened EN31 part cracks, so we look for them on the drawing "
+               "and say so before the batch runs. If the part takes shock, a "
+               "higher temper, to about 55&ndash;58 HRC, buys back some "
+               "toughness."],
+        ours_h="Sending EN31 to us",
+        ours=[f"We {a('annealing', 'anneal')} EN31 for machining, then "
+              f"{a('hardening-and-tempering', 'harden and temper')} it, with a "
+              "stabilising step so it holds its size, to the hardness on your "
+              "drawing."],
+        next=f"For a tool steel that reaches the same hardness with more wear "
+             f"resistance, see {a('d2-hardness', 'D2')}. "
+             f"{a('hardening-vs-tempering', 'Hardening vs tempering')} uses EN31 "
+             "as its worked example.",
+    ),
+    "c45-hardness": dict(
+        intro=["Quenched and tempered C45 in ordinary bar sizes comes out around "
+               "200&ndash;250 BHN, up to about 24 HRC. Small parts hardened and "
+               "only lightly tempered reach 45&ndash;55 HRC, and EN 10083-2 "
+               "gives a minimum of 55 HRC at the surface after surface hardening.",
+               "C45 is 1.0503 in the European numbering and very close to AISI "
+               "1045. In British terms it sits between EN8 and EN9. It is the "
+               "everyday European steel for shafts, gears, bolts and general "
+               "machined parts."],
+        table_h="C45 hardness by condition",
+        table_intro="Figures follow EN 10083-2. Strength, and with it hardness, "
+                    "falls as the section grows, which is why the quenched and "
+                    "tempered row says up to 16 mm.",
+        notes_h="Section size changes the answer",
+        notes=["Like EN8, C45 hardens only near the surface of a thick bar. Its "
+               "quenched and tempered strength drops as the section grows: "
+               "EN 10083-2 gives 650&ndash;800 N/mm&sup2; for 16&ndash;40 mm and "
+               "630&ndash;780 N/mm&sup2; for 40&ndash;100 mm.",
+               "So a hardness that is easy on a 12 mm pin can be out of reach "
+               "on a 60 mm shaft. When that happens the answer is usually a "
+               f"deeper-hardening alloy such as {a('en19-hardness', 'EN19')}."],
+        ours_h="Sending C45 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} C45, "
+              f"{a('normalising', 'normalise')} it after forging and "
+              f"{a('annealing', 'anneal')} it for machining. Send the section "
+              "size with the hardness you need and we will confirm what is "
+              "reachable before we start."],
+        next=f"{a('en8-hardness', 'EN8')} is the nearest British grade. To compare "
+             "a BHN figure with an HRC one, use the "
+             f"{a('hardness-conversion-chart', 'hardness conversion chart')}.",
+    ),
+    "16mncr5-hardness": dict(
+        intro=["After carburising, hardening and tempering, 16MnCr5 has a case "
+               "of 58&ndash;62 HRC over a core of about 28&ndash;40 HRC. Where "
+               "the core lands depends mostly on section size: thin parts end "
+               "up near the top of that range, heavy ones near the bottom.",
+               "It is 1.7131, close to SAE 5115, a manganese-chromium "
+               "case-hardening steel for gears, pinions, shafts and pins, "
+               "especially in automotive transmissions."],
+        table_h="16MnCr5 hardness before and after case hardening",
+        table_intro="The first two rows are supply conditions from EN 10084 "
+                    "(+A annealed, +FP treated for ferrite-pearlite). The last "
+                    "two are typical results after case hardening.",
+        notes_h="Specifying the case",
+        notes=["Case depth is ordered on the drawing, usually as effective case "
+               "depth: the depth at which hardness falls to 550 HV. Give us that "
+               "and the surface hardness, and we can set the cycle.",
+               "As a guide, a six-hour carburising soak at our works gives a "
+               "case of about 1.5 to 2 mm. Longer soaks go deeper."],
+        ours_h="Sending 16MnCr5 to us",
+        ours=[f"16MnCr5 goes through our {a('case-hardening', 'case hardening')}: "
+              "gas carburised in the pit furnace, then hardened and tempered. If "
+              "you need to machine it after carburising, we can let it cool in "
+              "the furnace so it comes out soft, and harden it later."],
+        next=f"{a('20mncr5-hardness', '20MnCr5')} is the same family with a "
+             "stronger core. "
+             f"{a('case-hardening-vs-through-hardening', 'Case hardening vs through hardening')} "
+             "explains when a case-hardening grade is the right choice at all.",
+    ),
+    "20mncr5-hardness": dict(
+        intro=["Case hardened 20MnCr5 has a case of 58&ndash;62 HRC and a core "
+               "of about 32&ndash;45 HRC, depending on section. Annealed for "
+               "machining it is 217 BHN or less.",
+               "It is 1.7147, close to SAE 5120. With a little more carbon than "
+               "16MnCr5, it is the choice for bigger gears, crown wheels and "
+               "heavy-duty transmission shafts, where the core has to hold up "
+               "a deeper case."],
+        table_h="20MnCr5 hardness before and after case hardening",
+        table_intro="Supply conditions are from EN 10084. The case and core rows "
+                    "are typical after carburising, hardening and tempering.",
+        notes_h="Why the stronger core matters",
+        notes=["20MnCr5 takes a deeper effective case than 16MnCr5 in the same "
+               "cycle and supports it with a stronger core.",
+               "A hard case over a core that is too soft can collapse under "
+               "heavy contact load. The stronger core is what prevents that on "
+               "larger gears, and it is the main reason to pick 20MnCr5 over "
+               "16MnCr5."],
+        ours_h="Sending 20MnCr5 to us",
+        ours=[f"We {a('case-hardening', 'case harden')} 20MnCr5 in our gas "
+              "carburising pit furnaces and harden and temper it afterwards. "
+              "Tell us the effective case depth and surface hardness on your "
+              "drawing. A six-hour soak gives about 1.5 to 2 mm; deeper cases "
+              "take longer."],
+        next=f"Read {a('16mncr5-hardness', '16MnCr5')} for the lighter-duty "
+             "sibling, or "
+             f"{a('case-hardening-vs-through-hardening', 'case hardening vs through hardening')} "
+             "if you are still choosing a grade.",
+    ),
+    "d2-hardness": dict(
+        intro=["D2 is normally hardened and tempered to 58&ndash;62 HRC. "
+               "Annealed, as it arrives for machining, it is about 255 BHN or "
+               "less. D3 works in the same hardness range.",
+               "D2 is 1.2379 (X153CrMoV12), the high-carbon, high-chromium cold "
+               "work steel for blanking and forming dies, punches, shear blades "
+               "and wear plates. D3, 1.2080 (X210Cr12), carries more carbon and "
+               "chromium. It resists wear a little better and is more brittle."],
+        table_h="D2 and D3 hardness",
+        table_intro="Annealed figures are typical supply maximums. The hardened "
+                    "range is the usual working hardness for dies and punches.",
+        notes_h="Tempering a die properly",
+        notes=["Tool steels are tempered at least twice. The second temper deals "
+               "with structure left over from the first, so the die is stable "
+               "and keeps its size in use.",
+               "Choosing between the two: D3 for pure abrasive wear with little "
+               "shock, D2 for almost everything else. D2 is the more forgiving "
+               "steel."],
+        ours_h="Sending D2 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} D2 and D3 "
+              f"dies, punches and blades, and {a('annealing', 'anneal')} them "
+              "when a tool needs reworking. Tell us what the tool does and we "
+              "will suggest where in the 58&ndash;62 HRC range to aim."],
+        next=f"{a('h13-hardness', 'H13')} is the hot work counterpart. "
+             f"{a('en31-hardness', 'EN31')} reaches similar hardness and is used "
+             "for smaller wear parts.",
+    ),
+    "h13-hardness": dict(
+        intro=["H13 is usually hardened and tempered to 44&ndash;52 HRC. Die "
+               "casting dies sit at the low end, where toughness matters most; "
+               "forging and extrusion tools that need more wear resistance go "
+               "higher. Annealed, it is about 229 BHN or less.",
+               "It is 1.2344 (X40CrMoV5-1), the chromium hot work steel for die "
+               "casting dies, extrusion tooling and forging dies, chosen because "
+               "it stands up to heat checking and thermal shock."],
+        table_h="H13 hardness by kind of tool",
+        table_intro="These are typical working ranges, not limits in a standard.",
+        notes_h="Toughness or wear: picking the number",
+        notes=["H13 is tempered more than once. The final hardness is a trade "
+               "between toughness against cracking and resistance to wear.",
+               "A die that cracked early usually wanted to be softer; one that "
+               "washed out or wore early can go harder. If you have a die that "
+               "failed, tell us how, and we will suggest the hardness to try next."],
+        ours_h="Sending H13 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} H13, with "
+              f"more than one temper, and {a('annealing', 'anneal')} it for "
+              "machining or rework. The hardness report goes back with the tool."],
+        next=f"{a('d2-hardness', 'D2')} covers the cold work side. "
+             f"{a('en24-hardness', 'EN24')} is worth reading if the part is a "
+             "holder or bolster rather than the die itself.",
+    ),
+    "17-4-ph-hardness": dict(
+        intro=["In condition H900, 17-4 PH is 40 HRC minimum, the hardest of its "
+               "standard conditions. H1025 is 35 HRC minimum and H1150 is 28 HRC "
+               "minimum. All of these come from ASTM A564.",
+               "17-4 PH (UNS S17400, Type 630, 1.4542) is a stainless steel that "
+               "gets its strength from ageing, not from a quench. The letter and "
+               "number after it, H900 or H1150, tell you which ageing condition "
+               "it was given, and with that, its hardness."],
+        table_h="17-4 PH hardness by condition",
+        table_intro="Minimums per ASTM A564. Condition A is the solution treated "
+                    "state the material is supplied in.",
+        notes_h="Why specifications ask for H1150",
+        notes=["Higher ageing conditions trade strength for toughness and "
+               "resistance to stress-corrosion cracking. Valve and oil-and-gas "
+               "specifications often call for H1150 or H1150D for that reason."],
+        ours_h="Sending 17-4 PH to us",
+        ours=[f"We {a('solution-annealing', 'solution treat')} and "
+              f"{a('precipitation-hardening', 'age')} 17-4 PH to the condition "
+              "your drawing names, from H900 to H1150, and test it before it "
+              "goes back."],
+        next=f"{a('ss-410-420-hardness', 'SS 410 and 420')} are the stainless "
+             f"grades that harden by quenching instead, and "
+             f"{a('ss-304-316-hardness', 'SS 304 and 316')} explains why the "
+             "everyday grades can&rsquo;t be hardened at all.",
+    ),
+    "ss-304-316-hardness": dict(
+        intro=["Annealed 304 is 92 HRB / 201 BHN at most, and 316 is 95 HRB / "
+               "217 BHN at most, under ASTM A240. Ordinary sheet and bar usually "
+               "tests at about 70&ndash;90 HRB.",
+               "If you came here to find out how to harden 304 or 316: heat "
+               "treatment can&rsquo;t. These austenitic grades (1.4301 and "
+               "1.4401) don&rsquo;t form martensite when they are quenched, so "
+               "the only thing that makes them harder is cold work."],
+        table_h="304 and 316 hardness",
+        table_intro="Note the Rockwell B scale. Annealed austenitic stainless is "
+                    "too soft for Rockwell C.",
+        notes_h="What heat treatment does for them instead",
+        notes=[f"What heat treatment does do for 304 and 316 is "
+               f"{a('solution-annealing', 'solution annealing')}. It dissolves "
+               "the chromium carbides that welding leaves at the grain "
+               "boundaries, restores corrosion resistance and removes the "
+               "magnetism that welding and forming bring in.",
+               "Cold worked parts can test well above the annealed figures, past "
+               "20 HRC in heavily worked material. Solution annealing takes "
+               "them back to the softest state."],
+        ours_h="Sending 304 or 316 to us",
+        ours=["We solution anneal 304 and 316: held for a time set by "
+              "thickness, often around two hours, then into the quench within "
+              "20 seconds. The stabilised grades 321 and 347 also get "
+              f"{a('stabilising', 'stabilising')} where their specification "
+              "asks for it."],
+        next=f"If you need a stainless steel that can be hardened, read "
+             f"{a('ss-410-420-hardness', 'SS 410 and 420')} or "
+             f"{a('17-4-ph-hardness', '17-4 PH')}.",
+    ),
+    "ss-410-420-hardness": dict(
+        intro=["Hardened and tempered, 410 and 420 are typically 40&ndash;50 "
+               "HRC, with 420 at the top of that range because it carries more "
+               "carbon. Annealed 410 is 217 BHN / 96 HRB at most under ASTM A240.",
+               "These are the martensitic stainless steels: 1.4006 for 410, "
+               "1.4021 or 1.4028 for 420. Unlike 304, they harden like carbon "
+               "steel, which is why they turn up in valve trim, pump shafts, "
+               "cutlery and surgical tools."],
+        table_h="410 and 420 hardness",
+        table_intro="Annealed figures are ASTM A240 maximums; the hardened "
+                    "ranges are typical working values.",
+        notes_h="The tempering range to avoid",
+        notes=["One band of tempering temperatures lowers both toughness and "
+               "corrosion resistance in these grades, so it is avoided. Valve "
+               "specifications usually set a maximum hardness instead, for "
+               "example 22 HRC under NACE MR0175 for sour service."],
+        ours_h="Sending 410 or 420 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} 410 and "
+              f"420, and {a('annealing', 'anneal')} them, letting them cool "
+              "inside the furnace and taking them out only once they are cool. "
+              "If the part is for sour service, give us the maximum hardness "
+              "from your specification."],
+        next=f"{a('17-4-ph-hardness', '17-4 PH')} is the other hardenable "
+             f"stainless family. {a('ss-304-316-hardness', 'SS 304 and 316')} "
+             "covers the grades that can&rsquo;t be hardened.",
+    ),
+
+    # -------------------------------------------------------- processes ---
+    "hardening-and-tempering": dict(
+        ours_h="How we run it",
+        ours=["Take EN24. We bring it up to its hardening temperature, hold it "
+              "until the full section is through, and quench it in oil. It is "
+              "then tempered to the hardness on your drawing and checked before "
+              "it leaves, and the report goes back with the parts.",
+              f"The grades we commonly treat this way are {a('en24-hardness', 'EN24')}, "
+              f"{a('en19-hardness', 'EN19')}, {a('en8-hardness', 'EN8')}, EN9, "
+              f"{a('en31-hardness', 'EN31')}, {a('c45-hardness', 'C45')} and "
+              f"{a('ss-410-420-hardness', '410 stainless')}."],
+        faq_h="Questions about hardening and tempering",
+        next=f"{a('hardening-vs-tempering', 'Hardening vs tempering')} explains "
+             "why the two steps always go together. If your part needs a hard "
+             "skin over a tough core instead, read "
+             f"{a('case-hardening-vs-through-hardening', 'case hardening vs through hardening')}.",
+    ),
+    "case-hardening": dict(
+        ours_h="How we run it",
+        ours=["Take EN1A. We carburise it in the pit furnace, where a six-hour "
+              "soak builds a case about 1.5 to 2 mm deep. For case hardening "
+              "and tempering, the charge is then brought down to its hardening "
+              "temperature, soaked for an hour and quenched in oil or water, "
+              "depending on the grade. When only the case is wanted, the parts "
+              "cool inside the furnace and come out ready for machining.",
+              "The grades that come to us for it are EN1A, EN36, EN353, SAE "
+              f"8620, {a('16mncr5-hardness', '16MnCr5')} and "
+              f"{a('20mncr5-hardness', '20MnCr5')}."],
+        faq_h="Questions about case hardening",
+        next=f"{a('case-hardening-vs-through-hardening', 'Case hardening vs through hardening')} "
+             "helps if you are still choosing a grade, and "
+             f"{a('carburising-vs-nitriding', 'carburising vs nitriding')} "
+             "explains the process we don&rsquo;t run.",
+    ),
+    "stress-relieving": dict(
+        ours_h="How we run it",
+        ours=["Most of our stress relieving is welded work. A cast valve body "
+              "with weld built up on top, for example, carries different "
+              "stresses in the base metal and in the weld. We hold the whole "
+              "part at the temperature its grade and welding procedure call "
+              "for, then cool it slowly so both relax evenly."],
+        faq_h="Questions about stress relieving",
+        next=f"{a('annealing-vs-normalising', 'Annealing vs normalising')} covers "
+             "the two treatments most often confused with stress relieving. "
+             "Both soften the steel; stress relieving doesn&rsquo;t.",
+    ),
+    "annealing": dict(
+        ours_h="How we run it",
+        ours=["Take 410 stainless. We bring it to its annealing temperature, "
+              "soak it for its section, then let it cool inside the furnace and "
+              "take it out only once it has cooled.",
+              f"Besides 410 we anneal {a('en31-hardness', 'EN31')}, "
+              f"{a('en8-hardness', 'EN8')} and {a('c45-hardness', 'C45')}, and "
+              "forgings and castings that came out too hard to machine."],
+        faq_h="Questions about annealing",
+        next=f"{a('annealing-vs-normalising', 'Annealing vs normalising')} sets "
+             f"the two side by side. If the part is welded and only needs its "
+             f"stress taken out, read {a('stress-relieving', 'stress relieving')}.",
+    ),
+    "normalising": dict(
+        ours_h="What comes to us",
+        ours=[f"Mostly forgings, in {a('en8-hardness', 'EN8')}, "
+              f"{a('en19-hardness', 'EN19')}, {a('c45-hardness', 'C45')} and "
+              "other carbon steels. The temperature follows the grade and the "
+              "standard; the holding time follows the thickness."],
+        faq_h="Questions about normalising",
+        next=f"{a('annealing-vs-normalising', 'Annealing vs normalising')} "
+             "explains how the two differ and when to choose each.",
+    ),
+    "solution-annealing": dict(
+        faq_h="Questions about solution annealing",
+        next=f"{a('ss-304-316-hardness', 'SS 304 and 316 hardness')} explains why "
+             "these grades soften rather than harden, and "
+             f"{a('stabilising', 'stabilising')} covers 321 and 347.",
+    ),
+    "precipitation-hardening": dict(
+        faq_h="Questions about age hardening",
+        next=f"{a('17-4-ph-hardness', '17-4 PH hardness')} lists the hardness for "
+             "every condition from H900 to H1150.",
+    ),
+    "stabilising": dict(
+        faq_h="Questions about stabilising",
+        next=f"Stabilised grades are also {a('solution-annealing', 'solution annealed')}, "
+             f"and {a('ss-304-316-hardness', 'SS 304 and 316 hardness')} explains "
+             "the grain-boundary problem in the ordinary grades.",
+    ),
+
+    # ---------------------------------------------------------- guides ----
+    "hardening-vs-tempering": dict(
+        table_h="The two steps side by side",
+        faq_h="Other questions",
+        next=f"For the process as we run it, see "
+             f"{a('hardening-and-tempering', 'hardening and tempering')}. "
+             f"{a('en31-hardness', 'EN31 hardness')} has the full figures for the "
+             "worked example above.",
+    ),
+    "annealing-vs-normalising": dict(
+        table_h="Annealing and normalising compared",
+        faq_h="Other questions",
+        next=f"Each has its own page: {a('annealing', 'annealing')} and "
+             f"{a('normalising', 'normalising')}. If what you need is to take "
+             "the stress out of a welded part without softening it, that is "
+             f"{a('stress-relieving', 'stress relieving')}.",
+    ),
+    "case-hardening-vs-through-hardening": dict(
+        table_h="How the two compare",
+        faq_h="Other questions",
+        next=f"{a('case-hardening', 'Case hardening')} and "
+             f"{a('hardening-and-tempering', 'hardening and tempering')} describe "
+             f"each process as we run it. {a('20mncr5-hardness', '20MnCr5 hardness')} "
+             "shows case and core figures for a typical gear steel.",
+    ),
+    "carburising-vs-nitriding": dict(
+        table_h="Carburising and nitriding compared",
+        faq_h="Other questions",
+        next=f"Read {a('case-hardening', 'case hardening')} for how we carburise, "
+             f"and {a('case-hardening-vs-through-hardening', 'case hardening vs through hardening')} "
+             "if you are deciding whether the part needs a case at all.",
+    ),
+
+    # ---------------------------------------------------- the converter ---
+    "hardness-conversion-chart": dict(
+        faq_h="Converting hardness: common questions",
+        next=f"To see these numbers against real grades, read "
+             f"{a('en8-hardness', 'EN8')}, {a('en24-hardness', 'EN24')} or "
+             f"{a('en31-hardness', 'EN31')} hardness. Every guide is listed on "
+             f"the {a('heat-treatment-guides', 'guides page')}.",
+    ),
+
+    # ---------------------------------------------------- chennai page ----
+    "heat-treatment-chennai": dict(
+        services_h="What we run",
+        services_intro="Eight processes, all in our own furnaces. Each has its "
+                       "own page if you want the detail:",
+        services={
+            "hardening-tempering": "quenched and tempered to the hardness on your "
+                                   "drawing, for carbon, alloy, tool and 410 stainless steels.",
+            "case-hardening": "gas carburised in our own pit furnaces, for a hard "
+                              "case over a tough core.",
+            "annealing": "the softest state, for machining and forming, including "
+                         "spheroidise annealing of EN31.",
+            "normalising": "a fine, even grain after forging or casting, tempered "
+                           "where the specification asks.",
+            "stress-relieving": "furnace stress relieving and PWHT for weldments and "
+                                "castings up to 3 m long.",
+            "solution-annealing": "for 304, 316, 321, 347 and duplex, quenched "
+                                  "within 20 seconds of leaving the furnace.",
+            "age-hardening": "17-4 PH, other PH stainless steels and 718, aged to "
+                             "the condition on your drawing.",
+            "stabilising": "for F321 and F347, to the cycle their specification sets.",
+        },
+        services_dont="We don&rsquo;t do induction hardening, nitriding or "
+                      "vacuum hardening. If your part needs one of those, we "
+                      "will say so rather than send it elsewhere quietly.",
+        faq_h="Before you send work",
+        next=f"If you already know the grade, the hardness pages give the "
+             f"figures: {a('en8-hardness', 'EN8')}, {a('en19-hardness', 'EN19')}, "
+             f"{a('en24-hardness', 'EN24')}, {a('en31-hardness', 'EN31')} and "
+             f"more. Everything is listed on the {a('heat-treatment-guides', 'guides page')}.",
+    ),
+}

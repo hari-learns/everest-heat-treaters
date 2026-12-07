@@ -1478,3 +1478,37 @@ input.is-bad{border-color:#F87171!important;background:rgba(239,68,68,.06)!impor
 @media (max-width:420px){
   .conv__in{grid-template-columns:1fr}
 }
+
+/* ---- search pages as articles: byline, written questions, closing links ---- */
+.byline{margin:1.4em 0 0;font-size:.88rem;color:var(--faint);display:flex;flex-wrap:wrap;gap:.2em 0}
+.byline span{white-space:nowrap}
+.byline span+span::before{content:"\00b7";margin:0 .55em}
+.art__open .prose p:first-child{color:var(--ink);font-size:clamp(1.06rem,1rem + .35vw,1.2rem)}
+.art .prose a,.art__next a{color:var(--heat-2);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:3px}
+.art .prose a:hover,.art__next a:hover{color:var(--ink)}
+.art__faq .art__q{font-family:var(--display);font-weight:600;font-size:1.06rem;
+  color:var(--ink);margin:1.6em 0 .45em;line-height:1.3}
+.art__faq .art__q:first-child{margin-top:0}
+.art__list{margin:0 0 1.15em;padding-left:1.2em;color:var(--muted)}
+.art__list li{margin:0 0 .7em;font-size:clamp(1rem,.95rem + .3vw,1.1rem);line-height:1.6}
+.art__list li::marker{color:var(--heat)}
+.art__list b{color:var(--ink)}
+.art__next{border-top:1px solid var(--line-soft);padding-top:1.4em;margin:0 0 2em;
+  color:var(--muted);font-size:clamp(1rem,.95rem + .3vw,1.1rem);line-height:1.65}
+.art .tablewrap{margin-top:1.2em}
+@media (max-width:560px){
+  /* grade tables: one block per condition, values labelled, nothing off-screen */
+  .dt--grade{min-width:0}
+  .dt--grade,.dt--grade tbody{display:block}
+  .dt--grade thead{display:none}
+  .dt--grade tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-soft)}
+  .dt--grade tr:last-child{border-bottom:0}
+  .dt--grade th,.dt--grade td{border-bottom:0}
+  .dt--grade th[scope=row]{grid-column:1/-1;padding-bottom:2px}
+  .dt--grade td{padding-top:6px;white-space:normal}
+  .dt--grade td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);
+    font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+  .dt--grade .dt__note{grid-column:1/-1;padding-top:0;font-size:.86rem}
+  .dt--grade .dt__note:empty{display:none}
+}

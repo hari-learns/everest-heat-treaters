@@ -22,6 +22,12 @@ weak pages (ResearchGate, Scribd, small trader blogs) and are winnable.
   sitemap.xml with lastmod, robots.txt, llms.txt, footer Guides column,
   links from processes and materials pages
 
+**Same day, second pass:** every search page rewritten to read as a written
+article: byline and date, an opening that answers in plain sentences, headings
+written for that page, what we do with it at the works, questions written out
+(not folded), and a closing paragraph with links in place of link-card grids.
+Grade and comparison tables stack on phones.
+
 **Done after deploy:**
 - [x] IndexNow pinged (key file `53f507a32e7f99303bc07177b0e01cb0.txt` at root)
 
