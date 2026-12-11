@@ -258,7 +258,7 @@ def footer():
     </div>
   </div>
   <div class="wrap foot__base">
-    <p>&copy; 2026 {C.NAME}</p>
+    <p>&copy; 2026 {C.NAME} &middot; <a href="image-credits.html">Image credits</a></p>
     {note}
   </div>
 </footer>
@@ -930,12 +930,44 @@ def build_404():
                 "That page could not be found.", body, noindex=True)
 
 
+def build_credits():
+    """Credit every open-licence image the site actually shows (from CREDITS.md, written by fetch_media.py).
+    Runs last, so it only lists images the other pages used."""
+    import re
+    used = {k for k, v in _dims.items() if v}
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CREDITS.md")
+    items = []
+    for line in open(src, encoding="utf-8"):
+        m = re.match(r"\|\s*`([^`]+)`\s*\|(.*)\|(.*)\|(.*)\|\s*$", line)
+        if not m or m.group(1) not in used:
+            continue
+        def link(cell):
+            l = re.match(r"\s*\[(.*?)\]\((.*?)\)\s*", cell)
+            return (f'<a href="{html.escape(l.group(2))}" rel="noopener" target="_blank">{html.escape(l.group(1))}</a>'
+                    if l else html.escape(cell.strip()))
+        if "`" in m.group(2):   # a crop of another credited image: name the source plainly
+            continue
+        author = m.group(3).strip() or "unknown author"
+        items.append(f"<li>{link(m.group(2))} by {html.escape(author)}, {link(m.group(4))}</li>")
+    body = f'''
+<section class="nf">
+  <div class="wrap">
+    <h1 class="h1">Image credits</h1>
+    <p class="lede">Reference micrographs and other open-licence images used on this site, from Wikimedia Commons.</p>
+    <ul class="art__list">{"".join(items) or "<li>None in use.</li>"}</ul>
+  </div>
+</section>'''
+    return page("image-credits.html", f"{C.TAB_NAME} — Image credits",
+                "Credits and licences for the open-licence images on this site.", body)
+
+
 def main():
     made = [build_home(), build_processes()]
     made += [build_materials(), build_quality(), build_industries(),
              build_about(), build_gallery(), build_contact(), build_404()]
     import build_seo
     made += build_seo.build_all(sys.modules[__name__])
+    made.append(build_credits())
     build_seo.write_index_files(sys.modules[__name__])
 
     missing = sorted({s for s in _dims if _dims[s] is None})
