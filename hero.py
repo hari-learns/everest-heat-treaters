@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import content as C
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "assets", "img")
+OUT = os.path.join(ROOT, "docs", "assets", "img")
 
 NAME = "billet-heat"
 W, H = 2400, 1500

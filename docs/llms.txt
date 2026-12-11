@@ -1,0 +1,49 @@
+# Everest Heat Treaters
+
+> Commercial heat treatment in Chennai — hardening and tempering, case hardening, annealing, normalising, stress relieving and solution treatment for ferrous and non-ferrous components. ISO 9001:2015 certified, working to ASTM standards.
+
+Address: S. No. 315/1, Meppur Road, Malayambakkam, Nazarathpettai, Chennai 600123. Phone: +91 6379 547 322. Email: everest_heattreaters@yahoo.co.in.
+
+## Main pages
+- [Home](https://everestheattreaters.com/)
+- [Processes](https://everestheattreaters.com/processes)
+- [Materials](https://everestheattreaters.com/materials)
+- [Industries](https://everestheattreaters.com/industries)
+- [Quality](https://everestheattreaters.com/quality)
+- [Gallery](https://everestheattreaters.com/gallery)
+- [About](https://everestheattreaters.com/about)
+- [Contact](https://everestheattreaters.com/contact)
+- [Heat treatment services in Chennai](https://everestheattreaters.com/heat-treatment-chennai)
+
+## Processes
+- [Hardening and tempering](https://everestheattreaters.com/hardening-and-tempering): Quench and temper: the treatment that turns a medium-carbon or alloy steel into a strong, tough part at exactly the hardness the drawing asks for.
+- [Case hardening and gas carburising](https://everestheattreaters.com/case-hardening): A hard, wear-resistant skin over a tough core. Carbon is diffused into the surface in our gas carburising pit furnaces, then the part is hardened and tempered.
+- [Stress relieving and post weld heat treatment](https://everestheattreaters.com/stress-relieving): Welding, heavy machining and forming leave stress locked inside a part. Stress relieving lets it go without changing the hardness, so the part keeps its shape and does not crack later.
+- [Annealing](https://everestheattreaters.com/annealing): Annealing is the softest a steel gets. It removes hardness left by forging, cold work or an earlier treatment, so the part machines and forms easily.
+- [Normalising and tempering](https://everestheattreaters.com/normalising): Normalising (normalizing in American spelling) refines the coarse, uneven grain left by forging or casting, so the steel machines evenly and responds predictably to any later treatment.
+- [Solution annealing of stainless steel](https://everestheattreaters.com/solution-annealing): For austenitic, non-magnetic stainless steels such as 304, 316, 321 and 347. It dissolves carbides back into the metal and a fast quench keeps them there, restoring corrosion resistance.
+- [Age hardening and precipitation hardening](https://everestheattreaters.com/precipitation-hardening): Some alloys do not harden by quenching. They are solution treated, then held for long periods at a lower temperature while fine particles form inside the metal and raise its strength.
+- [Stabilising heat treatment](https://everestheattreaters.com/stabilising): For the stabilised stainless grades 321 and 347, which carry titanium or niobium. Stabilising lets those elements lock up the carbon before chromium can.
+
+## Hardness by grade
+- [EN8 hardness](https://everestheattreaters.com/en8-hardness): Hardened and tempered EN8 is usually 201–255 BHN (BS 970 condition R), which is up to about 25 HRC. Small sections can be tempered to 25–35 HRC. As supplied it is softer, around 150–210 BHN.
+- [EN9 hardness](https://everestheattreaters.com/en9-hardness): As supplied, rolled or bright drawn, EN9 is usually 180–230 BHN, which is at or below 20 HRC. We harden and temper it to 30–40 HRC (about 286–371 BHN), set by what your drawing asks for.
+- [EN1A hardness](https://everestheattreaters.com/en1a-hardness): EN1A is 230M07 in BS 970, and its usual equivalents are 11SMn30 (1.0715) in Europe and SAE 1213 or 1215 in the US. As supplied it is soft, around 107–169 BHN. To make it hard on the surface, we carburise it: a six-hour soak in our pit furnace builds a case about 1.5 to 2 mm deep.
+- [EN19 hardness](https://everestheattreaters.com/en19-hardness): EN19 is usually supplied as EN19T at 248–302 BHN, about 24–32 HRC. Hardened and tempered it is typically taken to 28–40 HRC, depending on the strength the part needs.
+- [EN24 hardness](https://everestheattreaters.com/en24-hardness): EN24 is usually supplied as EN24T at 248–302 BHN, about 24–32 HRC. Hardened and tempered it is typically taken to 32–45 HRC; its highest standard condition, Z, is 444 BHN and above, roughly 47 HRC.
+- [EN31 hardness](https://everestheattreaters.com/en31-hardness): Hardened and tempered EN31 is usually 58–63 HRC. Before machining it is spheroidise annealed to 207 BHN or less.
+- [C45 hardness](https://everestheattreaters.com/c45-hardness): Quenched and tempered C45 in standard bar is around 200–250 BHN, up to about 24 HRC. Small parts hardened and lightly tempered reach 45–55 HRC, and its surface hardness after surface hardening is 55 HRC minimum.
+- [16MnCr5 hardness](https://everestheattreaters.com/16mncr5-hardness): After carburising, hardening and tempering, 16MnCr5 has a case of 58–62 HRC over a core of about 28–40 HRC, depending on section size.
+- [20MnCr5 hardness](https://everestheattreaters.com/20mncr5-hardness): Case hardened 20MnCr5 has a case of 58–62 HRC and a core of about 32–45 HRC, depending on section. Annealed it is 217 BHN or less.
+- [D2 hardness](https://everestheattreaters.com/d2-hardness): Hardened and tempered D2 is usually 58–62 HRC. Annealed it is about 255 BHN or less. D3 reaches the same working range.
+- [H13 hardness](https://everestheattreaters.com/h13-hardness): Hardened and tempered H13 is usually 44–52 HRC, lower for tough die-casting dies and higher for wear-critical tools. Annealed it is about 229 BHN or less.
+- [17-4 PH hardness](https://everestheattreaters.com/17-4-ph-hardness): 17-4 PH in H900 is 40 HRC minimum, the hardest standard condition. H1025 is 35 HRC minimum and H1150 is 28 HRC minimum (ASTM A564).
+- [SS 304 and 316 hardness](https://everestheattreaters.com/ss-304-316-hardness): Annealed 304 is 92 HRB / 201 BHN maximum and 316 is 95 HRB / 217 BHN maximum under ASTM A240. Typical sheet and bar is about 70–90 HRB.
+- [SS 410 and 420 hardness](https://everestheattreaters.com/ss-410-420-hardness): Hardened and tempered 410 and 420 are typically 40–50 HRC; 420, with more carbon, reaches the top of that range. Annealed 410 is 217 BHN / 96 HRB maximum.
+
+## Tools and comparisons
+- [Hardness conversion chart: Rockwell C (HRC), Brinell (BHN) and Vickers (HV)](https://everestheattreaters.com/hardness-conversion-chart)
+- [Hardening vs tempering](https://everestheattreaters.com/hardening-vs-tempering)
+- [Annealing vs normalising](https://everestheattreaters.com/annealing-vs-normalising)
+- [Case hardening vs through hardening](https://everestheattreaters.com/case-hardening-vs-through-hardening)
+- [Carburising vs nitriding](https://everestheattreaters.com/carburising-vs-nitriding)

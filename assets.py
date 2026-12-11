@@ -18,7 +18,7 @@ from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "build_src", "img")
-OUT = os.path.join(ROOT, "assets", "img")
+OUT = os.path.join(ROOT, "docs", "assets", "img")
 FORCE = "--force" in sys.argv
 
 # Sources that exist only to be processed into something else.

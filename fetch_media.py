@@ -24,7 +24,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(ROOT, "build_src", "img")
-FONT_DIR = os.path.join(ROOT, "fonts")
+FONT_DIR = os.path.join(ROOT, "docs", "fonts")
 DATA_DIR = os.path.join(ROOT, "src_data")
 
 UA = "EverestHeatTreatersConcept/1.0 (https://github.com/hari-learns; placeholder media)"

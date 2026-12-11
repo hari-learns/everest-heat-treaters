@@ -19,7 +19,8 @@ import content as C
 import content_seo as S
 import mark_paths as MARK
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+# The public site is built into docs/ (GitHub Pages serves only that folder); sources stay outside it.
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 IMG_DIR = os.path.join(ROOT, "assets", "img")
 
 try:

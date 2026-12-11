@@ -21,7 +21,7 @@ import tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "assets", "img")
+OUT = os.path.join(ROOT, "docs", "assets", "img")
 PDF = os.path.expanduser(
     "~/Downloads/EVEREST HEAT TREATERS PROFILE 2025.pdf")
 
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     print(f"  assets/img/logo-mark.png  {mark.width}x{mark.height}  "
           f"{os.path.getsize(dest) // 1024} KB")
 
-    fav = os.path.join(ROOT, "favicon.png")
+    fav = os.path.join(ROOT, "docs", "favicon.png")
     favicon(mark).save(fav, "PNG", optimize=True)
     print(f"  favicon.png               {FAV}x{FAV}  "
           f"{os.path.getsize(fav) // 1024} KB")

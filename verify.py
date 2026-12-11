@@ -13,7 +13,8 @@ from html.parser import HTMLParser
 
 import content as C
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(SRC, "docs")   # the public site
 problems = []
 
 
@@ -142,7 +143,7 @@ def check_contrast():
 
 def check_single_source():
     """build.py must stay a generator — no client-visible copy in it."""
-    src = open(os.path.join(ROOT, "build.py")).read()
+    src = open(os.path.join(SRC, "build.py")).read()
     doc = ast.get_docstring(ast.parse(src))
     if doc:
         src = src.replace(doc, "")

@@ -20,8 +20,8 @@ import sys
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-IMG = os.path.join(ROOT, "assets", "img")
-VID = os.path.join(ROOT, "assets", "video")
+IMG = os.path.join(ROOT, "docs", "assets", "img")
+VID = os.path.join(ROOT, "docs", "assets", "video")
 SRC = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/Desktop/eht")
 
 # source file -> slug. The captions live in content.py (GALLERY).

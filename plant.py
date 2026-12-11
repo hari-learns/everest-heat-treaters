@@ -26,7 +26,7 @@ import tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "assets", "img")
+OUT = os.path.join(ROOT, "docs", "assets", "img")
 PDF = os.path.expanduser("~/Downloads/EVEREST HEAT TREATERS PROFILE 2025.pdf")
 
 # pdfimages emits these in page order across pages 8-10; the index is stable
