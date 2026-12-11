@@ -1,5 +1,36 @@
 # SEO-TODO — everestheattreaters.com
 
+## 2026-12-11 — daily run: 2 new grade pages, converter retitled
+
+**Research (~$0.09, DataForSEO India volumes; Google India suggestions free):**
+2,489 suggestions, 732 kept for steel grades, processes, local and hardness
+scales, 245 with volume. Files in `~/Documents/projects/everest-heat-treaters-notes/research/` (`ac-2026-12-11.csv`,
+`volumes-2026-12-11.csv`). Biggest: "rockwell c hardness" 4,400; "induction
+hardening" 1,300; "brinell hardness to hrc" 1,300; "hardening process" 1,300;
+"tempering process" 880. Missing grades: EN9 330, OHNS 320, EN1A 290,
+EN353 160, 42CrMo4 150, EN36 70.
+
+| Item | Status | Date |
+|---|---|---|
+| /en9-hardness: supply 180–230 BHN (stockist datasheet), 30–40 HRC our range (materials table), vs EN8 | live | 2026-12-11 |
+| /en1a-hardness: equivalents 230M07, 11SMn30/1.0715, 9SMn28, SAE 1213/1215 (Smiths Metal, Lucefin), 107–169 BHN (11SMn30), 1.5–2 mm case from our six-hour soak | live | 2026-12-11 |
+| /en19-hardness: FAQ "Is EN19 the same as 4140 / 42CrMo4, and can it be hardened?" | live | 2026-12-11 |
+| /hardness-conversion-chart: title and h1 lead with "Brinell to Rockwell C (HRC)" (4,400 + 1,300 searches); facts unchanged, date kept | live | 2026-12-11 |
+| Links to the new pages from EN8, C45, hardening and tempering, case hardening, materials, guides hub | live | 2026-12-11 |
+| Per-page dates: `PAGE_DATES` in content_seo.py feeds the byline, Article schema and sitemap lastmod; only changed pages move | live | 2026-12-11 |
+| Build with a Python that has Pillow (system python3 lacks it, which drops image width/height on every page): `~/Documents/projects/listing-studio/.venv/bin/python build.py` | note | 2026-12-11 |
+| Spam check (folder mirror of the flat site) exit 0; verify.py all checks passed | done | 2026-12-11 |
+| EN353 page: held, sources disagree on its chemistry and equivalent (815M17 vs 655M13); question 2 in the client question file (notes folder) | blocked: client | 2026-12-11 |
+| OHNS page (320/month): not in their materials list; question 1 | blocked: client | 2026-12-11 |
+| Not doing: induction hardening, nitriding, vacuum hardening pages (they don't run these processes) | not doing | 2026-12-11 |
+| Search Console and Bing Webmaster still not set up (needs the owner's Google sign-in); nothing to request indexing with until then | blocked: login | 2026-12-11 |
+
+**Next run candidates:** EN36 and SAE 8620 grade pages (they case harden
+both; sourced case and core values needed), a "hardening process" explainer
+only if it says something the hardening-and-tempering page doesn't (else
+deepen that page), EN353 and OHNS once the client answers.
+
+
 ## 2026-12-07 — search pages shipped
 
 **Research (DataForSEO, India, ~$0.11):** Everest was not in the top 20 for any

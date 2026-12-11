@@ -27,6 +27,8 @@ Address: S. No. 315/1, Meppur Road, Malayambakkam, Nazarathpettai, Chennai 60012
 
 ## Hardness by grade
 - [EN8 hardness](https://everestheattreaters.com/en8-hardness): Hardened and tempered EN8 is usually 201–255 BHN (BS 970 condition R), which is up to about 25 HRC. Small sections can be tempered to 25–35 HRC. As supplied it is softer, around 150–210 BHN.
+- [EN9 hardness](https://everestheattreaters.com/en9-hardness): As supplied, rolled or bright drawn, EN9 is usually 180–230 BHN, which is at or below 20 HRC. We harden and temper it to 30–40 HRC (about 286–371 BHN), set by what your drawing asks for.
+- [EN1A hardness](https://everestheattreaters.com/en1a-hardness): EN1A is 230M07 in BS 970, and its usual equivalents are 11SMn30 (1.0715) in Europe and SAE 1213 or 1215 in the US. As supplied it is soft, around 107–169 BHN. To make it hard on the surface, we carburise it: a six-hour soak in our pit furnace builds a case about 1.5 to 2 mm deep.
 - [EN19 hardness](https://everestheattreaters.com/en19-hardness): EN19 is usually supplied as EN19T at 248–302 BHN, about 24–32 HRC. Hardened and tempered it is typically taken to 28–40 HRC, depending on the strength the part needs.
 - [EN24 hardness](https://everestheattreaters.com/en24-hardness): EN24 is usually supplied as EN24T at 248–302 BHN, about 24–32 HRC. Hardened and tempered it is typically taken to 32–45 HRC; its highest standard condition, Z, is 444 BHN and above, roughly 47 HRC.
 - [EN31 hardness](https://everestheattreaters.com/en31-hardness): Hardened and tempered EN31 is usually 58–63 HRC. Before machining it is spheroidise annealed to 207 BHN or less.
@@ -40,7 +42,7 @@ Address: S. No. 315/1, Meppur Road, Malayambakkam, Nazarathpettai, Chennai 60012
 - [SS 410 and 420 hardness](https://everestheattreaters.com/ss-410-420-hardness): Hardened and tempered 410 and 420 are typically 40–50 HRC; 420, with more carbon, reaches the top of that range. Annealed 410 is 217 BHN / 96 HRB maximum.
 
 ## Tools and comparisons
-- [Hardness conversion chart: HRC, BHN and HV](https://everestheattreaters.com/hardness-conversion-chart)
+- [Hardness conversion chart: Rockwell C (HRC), Brinell (BHN) and Vickers (HV)](https://everestheattreaters.com/hardness-conversion-chart)
 - [Hardening vs tempering](https://everestheattreaters.com/hardening-vs-tempering)
 - [Annealing vs normalising](https://everestheattreaters.com/annealing-vs-normalising)
 - [Case hardening vs through hardening](https://everestheattreaters.com/case-hardening-vs-through-hardening)

@@ -89,11 +89,21 @@ def crumbs(trail):
     return nav, {"@type": "BreadcrumbList", "itemListElement": ld}
 
 
+def date_of(page):
+    """The date a page was written or its facts last changed (ISO), and the same date for people."""
+    d = S.PAGE_DATES.get(page, S.LASTMOD)
+    y, m, dd = (int(x) for x in d.split("-"))
+    months = ["January", "February", "March", "April", "May", "June", "July", "August",
+              "September", "October", "November", "December"]
+    return d, f"{dd} {months[m - 1]} {y}"
+
+
 def article_ld(page, title, desc):
+    iso, _ = date_of(page)
     return {"@type": "Article", "headline": plain(title)[:110],
             "description": plain(desc),
             "url": f"{S.SITE_URL}/{page}", "mainEntityOfPage": f"{S.SITE_URL}/{page}",
-            "datePublished": S.LASTMOD, "dateModified": S.LASTMOD,
+            "datePublished": S.PAGE_FIRST.get(page, iso), "dateModified": iso,
             "inLanguage": "en-IN",
             "author": {"@id": S.SITE_URL + "/#business"},
             "publisher": {"@id": S.SITE_URL + "/#business"}}
@@ -147,23 +157,24 @@ def head(h1, lede, trail_nav, byline="", image=None):
 </section>'''
 
 
-def byline(body_html, lede):
+def byline(body_html, lede, page=None):
     mins = max(2, round((words(body_html) + words(lede)) / 200))
+    iso, shown = date_of(page) if page else (S.LASTMOD, S.PUBLISHED)
     return (f'<p class="byline"><span>{S.BYLINE}</span>'
-            f'<span><time datetime="{S.LASTMOD}">{S.PUBLISHED}</time></span>'
+            f'<span><time datetime="{iso}">{shown}</time></span>'
             f'<span>{mins} {S.MIN_READ}</span></p>')
 
 
 def finish(page, title, desc, h1, lede, trail, body, image=None, extra=(), article=True):
     nav, bc = crumbs(trail)
     body = body + next_para(page)
-    doc = f'''{head(h1, lede, nav, byline(body, lede), image)}
+    doc = f'''{head(h1, lede, nav, byline(body, lede, page), image)}
 <article class="wrap wrap--narrow art">
 {body}
 </article>
 {B.cta()}'''
     schema = [bc] + ([article_ld(page, title, desc)] if article else []) + [x for x in extra if x]
-    return B.page(f"{page}.html", title, desc, doc, schema=schema)
+    return B.page(f"{page}.html", title, desc, doc, schema=schema, lastmod=date_of(page)[0])
 
 
 # -------------------------------------------------------------- pages ------

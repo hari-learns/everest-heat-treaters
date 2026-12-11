@@ -19,6 +19,15 @@ RULES FOR THIS FILE
 
 SITE_URL = "https://everestheattreaters.com"
 LASTMOD = "2026-12-07"   # date these pages were written / last changed
+# Pages written or whose facts changed after 7 Dec 2026: their own date (byline, Article schema, sitemap).
+# Change a date only when the facts on that page change.
+PAGE_DATES = {
+    "en9-hardness": "2026-12-11",
+    "en1a-hardness": "2026-12-11",
+    "en19-hardness": "2026-12-11",   # added: EN19 vs 4140 / 42CrMo4
+}
+# First publication date, where it differs from the date above.
+PAGE_FIRST = {"en19-hardness": "2026-12-07"}
 
 # Structured data for the business, used on every page.
 STREET = "S. No. 315/1, Meppur Road, Malayambakkam, Nazarathpettai"
@@ -473,6 +482,87 @@ GRADES = [
               "core, use EN36, SAE 8620, 16MnCr5 or 20MnCr5.")],
     ),
     dict(
+        page="en9-hardness", name="EN9",
+        title="EN9 Material Hardness in HRC and BHN | Everest Heat Treaters",
+        desc="EN9 (070M55) hardness: about 180–230 BHN as supplied, and 30–40 HRC "
+             "after hardening and tempering at our Chennai works. How it compares with EN8.",
+        aka="070M55 &middot; medium-carbon steel, 0.55% carbon by its BS 970 name",
+        family="Medium-carbon steel",
+        lede="EN9 is EN8's harder cousin: more carbon, so it reaches a higher "
+             "hardness after heat treatment, and wears better. Here is what it "
+             "reads in each condition, and where it stops.",
+        answer="As supplied, rolled or bright drawn, EN9 is usually 180&ndash;230 "
+               "BHN, which is at or below 20 HRC. We harden and temper it to "
+               "30&ndash;40 HRC (about 286&ndash;371 BHN), set by what your "
+               "drawing asks for.",
+        rows=[
+            ("As supplied (rolled or cold drawn)", "180–230 BHN", "up to about 20 HRC", "Supplier datasheet range"),
+            ("Hardened &amp; tempered at our works", "286–371 BHN", "30–40 HRC", "Our usual range for EN9"),
+        ],
+        notes=["The 070M55 name carries the chemistry: 55 means about 0.55% carbon "
+               "and 070 means about 0.70% manganese. EN8 (080M40) has about 0.40% "
+               "carbon, which is why EN9 ends up harder after the same treatment.",
+               "Like EN8 it is a plain carbon steel, so a thick bar hardens less in "
+               "the core than at the surface. If the whole section has to be hard, "
+               "an alloy grade such as EN19 or EN24 is the better choice; tell us "
+               "the section and we will say what EN9 can reach.",
+               "Supply hardness is from a steel stockist's EN9 datasheet "
+               "(180&ndash;230 HB as rolled or drawn); the 30&ndash;40 HRC range is "
+               "what we harden and temper EN9 to at the works. The BHN figures are "
+               "from the ASTM E140 table in our hardness converter."],
+        processes=["hardening-tempering", "normalising", "annealing"],
+        related=["en8-hardness", "c45-hardness"],
+        faq=[("What is EN9 material hardness in HRC?",
+              "Hardened and tempered, we usually take EN9 to 30–40 HRC. As supplied "
+              "it is about 180–230 BHN, which is at or below 20 HRC."),
+             ("Is EN9 harder than EN8?",
+              "Yes, after the same treatment. EN9 has about 0.55% carbon against "
+              "EN8's 0.40%, so it reaches a higher hardness and wears better, "
+              "with a little less toughness.")],
+    ),
+    dict(
+        page="en1a-hardness", name="EN1A",
+        title="EN1A Equivalent Material and Hardness | Everest Heat Treaters",
+        desc="EN1A (230M07) equivalents: 11SMn30 / 1.0715 and SAE 1215. Soft as "
+             "supplied; we case harden it to a 1.5–2 mm case. From a Chennai heat treater.",
+        aka="230M07 &middot; 11SMn30 / 1.0715 &middot; 9SMn28 &middot; SAE 1213 / 1215",
+        family="Free-cutting low-carbon steel",
+        lede="EN1A is the free-cutting steel that machine shops run on autos and "
+             "CNC lathes for small turned parts. It is soft and low in carbon, so "
+             "it cannot be through hardened; it gets its hardness from case "
+             "hardening.",
+        answer="EN1A is 230M07 in BS 970, and its usual equivalents are 11SMn30 "
+               "(1.0715) in Europe and SAE 1213 or 1215 in the US. As supplied it "
+               "is soft, around 107&ndash;169 BHN. To make it hard on the "
+               "surface, we carburise it: a six-hour soak in our pit furnace "
+               "builds a case about 1.5 to 2 mm deep.",
+        rows=[
+            ("As supplied (bright drawn)", "about 107–169 BHN", "below 20 HRC", "Published range for 11SMn30"),
+            ("Case hardened &amp; tempered", "—", "—", "Case about 1.5–2 mm deep after a six-hour carburising soak at our works"),
+        ],
+        notes=["Equivalent names: Smiths Metal's EN1A sheet lists 230M07, 9SMn28, "
+               "11SMn30 (Werkstoff 1.0715) and SAE 1213 / 1215. Some stockists also "
+               "call EN1A Pb (leaded) 12L14, which is a different, leaded grade; "
+               "say which one you have when you send parts.",
+               "Why it will not through harden: with only about 0.14% carbon at "
+               "most, there is not enough carbon to form hard martensite. "
+               "Carburising adds carbon to the surface only, so you get a hard "
+               "skin over a soft, tough core.",
+               "Free-cutting grades carry sulphur (about 0.27&ndash;0.33% in "
+               "11SMn30) to break chips. That also makes them poor for welding "
+               "and for parts that take heavy shock; for those, a case-hardening "
+               "alloy such as EN36 or 16MnCr5 is the better start."],
+        processes=["case-hardening", "annealing"],
+        related=["16mncr5-hardness", "20mncr5-hardness"],
+        faq=[("What is the equivalent of EN1A material?",
+              "230M07 in BS 970, 11SMn30 (1.0715) or 9SMn28 in European standards, "
+              "and SAE 1213 or 1215 in the US. The leaded version is sometimes sold "
+              "as 12L14."),
+             ("Can EN1A be hardened?",
+              "Not through hardened: it has too little carbon. It is case hardened "
+              "instead; we carburise it for six hours for a case about 1.5 to 2 mm deep.")],
+    ),
+    dict(
         page="en19-hardness", name="EN19",
         title="EN19 Hardness in HRC and BHN (EN19T, 42CrMo4) | Everest Heat Treaters",
         desc="EN19 (709M40, 42CrMo4, AISI 4140) hardness: annealed up to 241 BHN, "
@@ -504,7 +594,11 @@ GRADES = [
               "typically 28–40 HRC."),
              ("What is the difference between EN19 and EN24?",
               "EN24 adds nickel, so it hardens deeper and stays tougher at the "
-              "same hardness. It is used for heavier sections and higher strength.")],
+              "same hardness. It is used for heavier sections and higher strength."),
+             ("Is EN19 the same as 4140 or 42CrMo4, and can it be hardened?",
+              "They are close equivalents: EN19 is 709M40 in BS 970, 42CrMo4 "
+              "(1.7225) in European standards and near AISI 4140. All three are "
+              "hardened and tempered the same way, typically to 28–40 HRC.")],
     ),
     dict(
         page="en24-hardness", name="EN24",
@@ -847,12 +941,12 @@ CONVERSION = [
 
 CONVERTER = dict(
     page="hardness-conversion-chart",
-    title="Hardness Conversion Chart & Calculator: HRC to BHN to HV | Everest Heat Treaters",
+    title="Brinell to Rockwell C (HRC) Conversion Chart | Everest Heat Treaters",
     desc="Convert hardness between Rockwell C (HRC), Brinell (BHN/HB) and "
          "Vickers (HV) for steel, with a full conversion table from 20 to 68 "
          "HRC based on ASTM E140 and IS 4258.",
     eyebrow="Hardness converter",
-    h1="Hardness conversion chart: HRC, BHN and HV",
+    h1="Hardness conversion chart: Rockwell C (HRC), Brinell (BHN) and Vickers (HV)",
     lede="Type a value on any scale to see the others, or read the full table "
          "below. For steels, from 20 to 68 HRC.",
     tool_label="Convert",
@@ -1171,11 +1265,91 @@ ARTICLE = {
               "section size, and if the two don&rsquo;t agree we will tell you "
               "before the batch runs. The parts go back with a hardness report "
               "from our own Rockwell and Brinell testers."],
-        next=f"If EN8 can&rsquo;t reach the hardness you need, read "
-             f"{a('en19-hardness', 'EN19 hardness')} next. "
+        next=f"If EN8 can&rsquo;t reach the hardness you need, "
+             f"{a('en9-hardness', 'EN9')} goes a step harder with more carbon, and "
+             f"{a('en19-hardness', 'EN19')} hardens right through a thicker section. "
              f"{a('c45-hardness', 'C45')} is its closest European cousin, and "
              f"the {a('hardness-conversion-chart', 'hardness conversion chart')} "
              "turns any figure here into HRC, BHN or HV.",
+    ),
+    "en9-hardness": dict(
+        intro=["EN9 is usually bought rolled or bright drawn, and in that state "
+               "it reads about 180&ndash;230 BHN, which is at or just under 20 "
+               "HRC. When we harden and temper it, the usual target is "
+               "30&ndash;40 HRC, about 286&ndash;371 BHN, set by the strength "
+               "and wear the part needs.",
+               "On drawings it is 070M55. The name carries the chemistry: 55 "
+               "means about 0.55% carbon and 070 means about 0.70% manganese. "
+               f"That extra carbon over {a('en8-hardness', 'EN8')} (080M40, "
+               "about 0.40% carbon) is the whole difference: after the same "
+               "treatment EN9 ends up harder and wears better, with a little "
+               "less toughness."],
+        table_h="EN9 hardness, as supplied and after heat treatment",
+        table_intro="The supply range is from a steel stockist&rsquo;s EN9 "
+                    "datasheet. The hardened and tempered range is what we "
+                    "take EN9 to at our works. Brinell and Rockwell are paired "
+                    "using the ASTM E140 table in our "
+                    f"{a('hardness-conversion-chart', 'hardness converter')}.",
+        notes_h="What EN9 can&rsquo;t do",
+        notes=["EN9 is a plain carbon steel, so its hardenability is low. In a "
+               "thick bar the quench reaches full hardness only near the "
+               "surface, and the core stays softer. The higher end of the "
+               "range is for modest sections.",
+               "If the whole section has to be hard, "
+               f"{a('en19-hardness', 'EN19')} or {a('en24-hardness', 'EN24')} "
+               "will reach it where EN9 won&rsquo;t. If you need a hard wearing "
+               "surface over a tough core, use a case-hardening steel."],
+        ours_h="Sending EN9 to us",
+        ours=[f"We {a('hardening-and-tempering', 'harden and temper')} EN9, "
+              f"{a('normalising', 'normalise')} it after forging and "
+              f"{a('annealing', 'anneal')} it when it has to be machined soft. "
+              "Put the hardness you need and the section size on the drawing; "
+              "if EN9 can&rsquo;t reach the figure at that size, we will tell "
+              "you before the batch runs. Parts go back with a hardness report "
+              "from our own Rockwell and Brinell testers."],
+        next=f"Compare it with {a('en8-hardness', 'EN8 hardness')} and "
+             f"{a('c45-hardness', 'C45')}, its nearest neighbours, or turn any "
+             f"figure here into another scale with the "
+             f"{a('hardness-conversion-chart', 'hardness conversion chart')}.",
+    ),
+    "en1a-hardness": dict(
+        intro=["EN1A is 230M07 in BS 970. Its usual equivalents are 11SMn30 "
+               "(Werkstoff 1.0715) and 9SMn28 in European standards, and SAE "
+               "1213 or 1215 in the US. Some stockists also sell a leaded "
+               "version, EN1A Pb, and call it 12L14; that is a different grade, "
+               "so say which one you have.",
+               "It is a free-cutting low-carbon steel, made for autos and CNC "
+               "lathes: small turned parts, bushes, pins, fittings. As supplied "
+               "it is soft, around 107&ndash;169 BHN. It cannot be through "
+               "hardened, but it can be case hardened, and that is how most "
+               "EN1A parts get their wearing surface."],
+        table_h="EN1A as supplied and after case hardening",
+        table_intro="The supply range is the published figure for 11SMn30. "
+                    "The case depth is what our six-hour carburising soak "
+                    "builds on EN1A at the works.",
+        notes_h="Why EN1A won&rsquo;t through harden",
+        notes=["With about 0.14% carbon at most, there is not enough carbon in "
+               "EN1A to form hard martensite when it is quenched. Carburising "
+               "puts carbon into the surface only, so the part ends up with a "
+               "hard skin over a soft, tough core.",
+               "Free-cutting grades carry sulphur, about 0.27&ndash;0.33% in "
+               "11SMn30, so the chips break short on the lathe. The same "
+               "sulphur makes them poor for welding and for parts that take "
+               "heavy shock. For those, start from a case-hardening alloy such "
+               f"as {a('16mncr5-hardness', '16MnCr5')} or "
+               f"{a('20mncr5-hardness', '20MnCr5')}."],
+        ours_h="Case hardening EN1A at our works",
+        ours=[f"We {a('case-hardening', 'case harden')} EN1A in our pit "
+              "furnace. A six-hour carburising soak builds a case about 1.5 to "
+              "2 mm deep; the parts are then hardened and tempered. Put the "
+              "case depth you need on the drawing, and we will tell you if it "
+              "needs a longer or shorter soak. Parts go back with a hardness "
+              "report."],
+        next=f"For a tougher core under the case, read "
+             f"{a('16mncr5-hardness', '16MnCr5 hardness')} or "
+             f"{a('20mncr5-hardness', '20MnCr5')}; for how a case differs from "
+             f"through hardening, read "
+             f"{a('case-hardening-vs-through-hardening', 'case hardening vs through hardening')}.",
     ),
     "en19-hardness": dict(
         intro=["EN19 usually arrives as EN19T, already hardened and tempered at "
@@ -1283,7 +1457,7 @@ ARTICLE = {
                "only lightly tempered reach 45&ndash;55 HRC, and EN 10083-2 "
                "gives a minimum of 55 HRC at the surface after surface hardening.",
                "C45 is 1.0503 in the European numbering and very close to AISI "
-               "1045. In British terms it sits between EN8 and EN9. It is the "
+               f"1045. In British terms it sits between {a('en8-hardness', 'EN8')} and {a('en9-hardness', 'EN9')}. It is the "
                "everyday European steel for shafts, gears, bolts and general "
                "machined parts."],
         table_h="C45 hardness by condition",
@@ -1506,7 +1680,7 @@ ARTICLE = {
               "then tempered to the hardness on your drawing and checked before "
               "it leaves, and the report goes back with the parts.",
               f"The grades we commonly treat this way are {a('en24-hardness', 'EN24')}, "
-              f"{a('en19-hardness', 'EN19')}, {a('en8-hardness', 'EN8')}, EN9, "
+              f"{a('en19-hardness', 'EN19')}, {a('en8-hardness', 'EN8')}, {a('en9-hardness', 'EN9')}, "
               f"{a('en31-hardness', 'EN31')}, {a('c45-hardness', 'C45')} and "
               f"{a('ss-410-420-hardness', '410 stainless')}."],
         faq_h="Questions about hardening and tempering",
@@ -1517,7 +1691,7 @@ ARTICLE = {
     ),
     "case-hardening": dict(
         ours_h="How we run it",
-        ours=["Take EN1A. We carburise it in the pit furnace, where a six-hour "
+        ours=[f"Take {a('en1a-hardness', 'EN1A')}. We carburise it in the pit furnace, where a six-hour "
               "soak builds a case about 1.5 to 2 mm deep. For case hardening "
               "and tempering, the charge is then brought down to its hardening "
               "temperature, soaked for an hour and quenched in oil or water, "
