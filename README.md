@@ -114,8 +114,13 @@ python3 -m http.server 4323
 
 ## Deploying
 
-Generated HTML is committed at the repo root; GitHub Pages serves `main` root.
-Push and it is live.
+The public site is generated into `docs/` and committed; GitHub Pages serves
+`main` `/docs` only, so this README, the trackers and the Python sources are not
+public. Push and it is live.
+
+Build with a Python that has Pillow (it reads image sizes; without it every
+`<img>` loses its width and height):
+`~/Documents/projects/listing-studio/.venv/bin/python build.py`
 
 ## Files
 

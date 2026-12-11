@@ -21,7 +21,7 @@ EN353 160, 42CrMo4 150, EN36 70.
 | Build with a Python that has Pillow (system python3 lacks it, which drops image width/height on every page): `~/Documents/projects/listing-studio/.venv/bin/python build.py` | note | 2026-12-11 |
 | Spam check (folder mirror of the flat site) exit 0; verify.py all checks passed | done | 2026-12-11 |
 | Pushed 368969c; GitHub Pages live: 4 pages 200, sitemap 37 URLs; IndexNow 200 (6 URLs) | done | 2026-12-11 |
-| The site serves every repo file (SEO-TODO.md, README.md with its "Invented" notes, build.py all return 200): move pages to a docs/ folder or a publish branch so only the site is public | open: needs owner OK | 2026-12-11 |
+| Only the site is public now: built into docs/, GitHub Pages switched from main / to main /docs (owner OK 11 Dec). SEO-TODO.md, README.md, build.py return 404; all pages 200. Old root copies backed up in everest-heat-treaters-notes/old-root-site-2026-12-11 | done | 2026-12-11 |
 | EN353 page: held, sources disagree on its chemistry and equivalent (815M17 vs 655M13); question 2 in the client question file (notes folder) | blocked: client | 2026-12-11 |
 | OHNS page (320/month): not in their materials list; question 1 | blocked: client | 2026-12-11 |
 | Not doing: induction hardening, nitriding, vacuum hardening pages (they don't run these processes) | not doing | 2026-12-11 |
